@@ -3544,16 +3544,27 @@
   });
 </script>
 
+<div id="footer-placeholder"></div>
+
+<!-- ===== NAVBAR SCRIPT ===== -->
+<script src="navbar.js"></script>
+
+<!-- ===== FOOTER SCRIPT ===== -->
+<script src="footer.js"></script>
 
 
-<!-- ===== FIXED CUSTOM CURSOR ===== -->
+
+
+  
+
+<!-- ===== FIXED CUSTOM CURSOR (FOOTER SAFE) ===== -->
 <style>
-  /* 1. Hide Default Cursor globally */
+  /* Hide Default Cursor */
   * {
     cursor: none !important;
   }
 
-  /* 2. Small Golden Dot */
+  /* Chota Golden Dot */
   #my-c-dot {
     position: fixed;
     top: 0; left: 0;
@@ -3561,12 +3572,12 @@
     background-color: #c9a84c;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 999999;
+    z-index: 2147483647;
     transform: translate(-50%, -50%);
     transition: width 0.2s, height 0.2s, background-color 0.2s;
   }
 
-  /* 3. Large Golden Ring */
+  /* Bada Golden Ring */
   #my-c-ring {
     position: fixed;
     top: 0; left: 0;
@@ -3574,12 +3585,12 @@
     border: 1.5px solid #c9a84c;
     border-radius: 50%;
     pointer-events: none;
-    z-index: 999998;
+    z-index: 2147483646;
     transform: translate(-50%, -50%);
     transition: width 0.2s, height 0.2s, background-color 0.2s;
   }
 
-  /* 4. Hover State (Jab link par ho) */
+  /* Hover Effect */
   #my-c-ring.hov {
     width: 50px; height: 50px;
     background-color: rgba(201, 168, 76, 0.2);
@@ -3588,24 +3599,21 @@
 </style>
 
 <script>
-  // Wait for everything to load
   window.addEventListener('load', function() {
-    
-    // Create elements
     var dot = document.createElement('div');
     dot.id = 'my-c-dot';
     var ring = document.createElement('div');
     ring.id = 'my-c-ring';
 
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
+    // Yahan hum document.documentElement use kar rahe hain taake <body> ka structure kharab na ho
+    document.documentElement.appendChild(dot);
+    document.documentElement.appendChild(ring);
 
     var mouseX = window.innerWidth / 2;
     var mouseY = window.innerHeight / 2;
     var ringX = mouseX;
     var ringY = mouseY;
 
-    // Move dot instantly
     window.addEventListener('mousemove', function(e) {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -3613,7 +3621,6 @@
       dot.style.top = mouseY + 'px';
     });
 
-    // Animate ring smoothly
     function render() {
       ringX += (mouseX - ringX) * 0.15;
       ringY += (mouseY - ringY) * 0.15;
@@ -3623,9 +3630,8 @@
     }
     render();
 
-    // Hover effect (Use event delegation so it works on ALL elements)
     document.addEventListener('mouseover', function(e) {
-      if (e.target.closest('a, button, input, .btn, .card')) {
+      if (e.target.closest('a, button, input, .btn, .card, .footer-links-list a')) {
         ring.classList.add('hov');
       } else {
         ring.classList.remove('hov');
