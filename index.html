@@ -3554,5 +3554,131 @@
 <!-- ===== FOOTER SCRIPT ===== -->
 <script src="footer.js"></script>
 
+
+  <!-- ===== CUSTOM DYNAMIC CURSOR ===== -->
+<style>
+  /* Default cursor ko hide karein (Sirf desktop par) */
+  @media (pointer: fine) {
+    body, a, button, input, textarea, select {
+      cursor: none !important;
+    }
+  }
+
+  /* Chota Golden Dot */
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    background-color: #c9a84c;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.3s;
+  }
+
+  /* Bada Golden Ring */
+  .custom-cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s, opacity 0.3s;
+  }
+
+  /* Hover Effects */
+  .custom-cursor-dot.cursor-hover {
+    width: 6px; height: 6px;
+    background-color: #0b0b0b;
+  }
+  
+  .custom-cursor-ring.cursor-hover {
+    width: 60px; height: 60px;
+    background-color: #c9a84c;
+    border-color: #c9a84c;
+    mix-blend-mode: difference;
+  }
+
+  /* Click Effect */
+  .custom-cursor-ring.cursor-click {
+    width: 30px; height: 30px;
+    border-width: 2px;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Check karein ke user mobile/touch screen par nahi hai
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    // 1. Elements create karein
+    const cursorDot = document.createElement('div');
+    const cursorRing = document.createElement('div');
+    cursorDot.classList.add('custom-cursor-dot');
+    cursorRing.classList.add('custom-cursor-ring');
+    document.body.appendChild(cursorDot);
+    document.body.appendChild(cursorRing);
+
+    // 2. Mouse Move Logic (Smooth Animation)
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+      
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // 3. Hover Effect (A tags, buttons, etc)
+    const hoverElements = document.querySelectorAll('a, button, input, textarea, select, .service-card, .impact-industry-card');
+    
+    hoverElements.forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cursorRing.classList.add('cursor-hover');
+        cursorDot.classList.add('cursor-hover');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursorRing.classList.remove('cursor-hover');
+        cursorDot.classList.remove('cursor-hover');
+      });
+    });
+
+    // 4. Click Effect
+    document.addEventListener('mousedown', () => {
+      cursorRing.classList.add('cursor-click');
+    });
+    document.addEventListener('mouseup', () => {
+      cursorRing.classList.remove('cursor-click');
+    });
+
+    // 5. Mouse Screen se bahar jaye toh cursor hide ho jaye
+    document.addEventListener('mouseleave', () => {
+      cursorDot.style.opacity = '0';
+      cursorRing.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+      cursorDot.style.opacity = '1';
+      cursorRing.style.opacity = '1';
+    });
+  });
+</script>
+
 </body>
 </html>
