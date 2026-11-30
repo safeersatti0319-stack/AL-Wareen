@@ -8,8 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .footer-section { background: #050505; padding: 6rem 6vw 3rem; border-top: 1px solid rgba(255, 255, 255, 0.05); font-family: 'Inter', sans-serif; color: #fff; }
     .footer-container { max-width: 1400px; margin: 0 auto; }
     .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
-    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; text-decoration: none; display: block; margin-bottom: 1rem; }
-    .footer-logo span { color: #c9a84c; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; } .footer-logo span { color: #c9a84c; }
     .footer-brand-desc { font-size: 0.9rem; color: rgba(255, 255, 255, 0.4); line-height: 1.6; }
     .footer-links-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 1rem; color: #fff; }
     .footer-links-list, .footer-contact-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
