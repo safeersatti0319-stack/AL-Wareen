@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="footer-container">
         <div class="footer-top">
           <div>
-            <a href="#" class="footer-logo">AL-WAREEN<span>.</span></a>
+            <a href="https://i.postimg.cc/BnYLBv0f/alwareen.png" class="footer-logo">AL-WAREEN<span>.</span></a>
             <p class="footer-brand-desc">A diversified Saudi business group delivering integrated solutions across six specialized divisions.</p>
           </div>
           <div>
