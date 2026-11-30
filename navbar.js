@@ -21,8 +21,8 @@
     
     .aw-logo { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; flex-shrink: 0; background: transparent !important; border: none !important; outline: none !important; -webkit-tap-highlight-color: transparent; transition: transform 0.3s ease; }
     .aw-logo:hover { transform: translateY(-1px); }
-    .aw-logo img { display: block; height: 80px; width: auto; object-fit: contain; mix-blend-mode: screen; filter: brightness(1.2) contrast(1.15) saturate(1.1); background: transparent !important; border: none !important; box-shadow: none !important; transition: height 0.35s ease, filter 0.3s ease; }
-    .aw-navbar.aw-scrolled .aw-logo img { height: 60px; }
+    .aw-logo img { display: block; height: 100px; width: auto; object-fit: contain; mix-blend-mode: screen; filter: brightness(1.2) contrast(1.15) saturate(1.1); background: transparent !important; border: none !important; box-shadow: none !important; transition: height 0.35s ease, filter 0.3s ease; }
+.aw-navbar.aw-scrolled .aw-logo img { height: 70px; }
     .aw-logo:hover img { filter: brightness(1.35) contrast(1.2) saturate(1.15); }
     
     .aw-nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
