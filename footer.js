@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
       text-decoration: none;
     }
     .footer-logo img { 
-      height: 60px; /* Logo ka size bada kar diya */
+      height: 90%; /* Logo ka size bada kar diya */
       width: auto; 
       object-fit: contain;
       max-width: 100%;
